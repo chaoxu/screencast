@@ -1,0 +1,17 @@
+{
+  "name": "screencast",
+  "version": "0.1.0",
+  "description": "Narrated product-demo videos as code. Visuals first, audio adapts.",
+  "type": "module",
+  "bin": {
+    "screencast": "./bin/screencast.mjs"
+  },
+  "scripts": {
+    "example": "./bin/screencast.mjs build --plan examples/coffee-page/narration.txt --video examples/coffee-page/demo.mov --beats examples/coffee-page/beats.jsonl --voice voice/ref.wav --voice-text voice/ref.txt --output examples/coffee-page/final.mov"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {}
+}

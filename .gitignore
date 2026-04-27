@@ -1,0 +1,14 @@
+node_modules/
+*.log
+.DS_Store
+
+# Output artifacts (kept local; users build their own)
+*.mov
+*.mp4
+*.wav
+!voice/ref.wav.example
+!examples/**/expected/*.wav
+
+# Synthesized segment cache
+examples/**/segments/
+**/segments/

@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Acme Coffee</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 540px; margin: 48px auto; padding: 0 24px; color: #222; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .price { font-size: 22px; color: #6f4e1f; }
+  button { padding: 10px 18px; border: 0; border-radius: 6px; background: #6f4e1f; color: white; font-size: 15px; cursor: pointer; }
+  button:disabled { opacity: 0.5; }
+  .cart { margin-top: 32px; padding: 16px; border: 1px solid #eee; border-radius: 8px; }
+  .row { display: flex; justify-content: space-between; padding: 4px 0; }
+  input { padding: 8px 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+  .toast { position: fixed; top: 16px; right: 16px; background: #2a7a3a; color: white; padding: 8px 14px; border-radius: 4px; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <h1>Ethiopia Yirgacheffe</h1>
+  <div class="price">$22.00 / 12oz bag</div>
+  <p>Bright, citrus, jasmine. Roasted yesterday.</p>
+  <button id="add">Add to cart</button>
+
+  <div class="cart">
+    <h3>Cart</h3>
+    <div id="cart-empty">Empty.</div>
+    <div id="cart-items" hidden>
+      <div class="row"><span>Yirgacheffe</span><span id="qty">1</span></div>
+      <div class="row"><strong>Total</strong><strong id="total">$22.00</strong></div>
+    </div>
+  </div>
+
+  <div class="cart" id="checkout-section" hidden>
+    <h3>Shipping</h3>
+    <input id="addr" placeholder="Address" value="">
+    <button id="pay" disabled>Pay $22.00</button>
+  </div>
+
+  <div class="toast" id="toast">Added</div>
+
+<script>
+let qty = 0;
+const $ = (id) => document.getElementById(id);
+$("add").addEventListener("click", () => {
+  qty++;
+  $("cart-empty").hidden = qty > 0;
+  $("cart-items").hidden = qty === 0;
+  $("qty").textContent = qty;
+  $("total").textContent = "$" + (22 * qty).toFixed(2);
+  $("checkout-section").hidden = qty === 0;
+  $("pay").textContent = "Pay $" + (22 * qty).toFixed(2);
+  showToast("Added");
+});
+$("addr").addEventListener("input", (e) => { $("pay").disabled = e.target.value.length < 5; });
+$("pay").addEventListener("click", () => showToast("Order placed!"));
+function showToast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1100);
+}
+</script>
+</body>
+</html>

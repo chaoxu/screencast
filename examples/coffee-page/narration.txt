@@ -1,0 +1,8 @@
+# Each line: beat-name | sentence text. Beat names match the labels the
+# driver prints. Float seconds work too (e.g. "12.5 | sentence").
+intro       | This is Acme Coffee, the fastest way to get freshly roasted beans.
+add-to-cart | Tapping "Add to cart" updates the cart instantly.
+add-again   | Quantity bumps as expected, with the running total.
+address     | Shipping address: I type it in, and the pay button enables itself.
+pay         | One tap to place the order.
+done        | That's it.
